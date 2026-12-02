@@ -1,5 +1,10 @@
 # Change log
 
+## 1.0.6 (2026-12-02)
+
+- Fix missing user name fields with developer debugging enabled (MMR-708, issue #3).
+- Delete SCORM attempts and recalculate grades using Moodle APIs (MMR-708, issue #4).
+
 ## 1.0.5 (2026-11-25)
 
 - Copyright holder: TAG Digital Solutions Ltd (trading as TAG Web Design & Development); author Andrei Toma. No functional change.

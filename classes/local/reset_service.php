@@ -65,9 +65,12 @@ class reset_service {
             false
         );
 
-        $sql = "SELECT u.id, u.firstname, u.lastname, u.email
+        $namefields = \core_user\fields::for_name()->get_sql('u', false, '', '', false);
+        $params = array_merge($params, $namefields->params);
+        $sql = "SELECT u.id, u.email, {$namefields->selects}
                   FROM {user} u
                   JOIN ($enrolledsql) eu ON eu.id = u.id
+                  {$namefields->joins}
               ORDER BY u.lastname, u.firstname, u.id";
         $users = $DB->get_records_sql($sql, $params);
 
@@ -157,21 +160,19 @@ class reset_service {
      * @param int $userid
      */
     private function delete_scorm_data(int $userid): void {
-        global $DB;
+        global $CFG, $DB;
 
-        $dbman = $DB->get_manager();
-        if (
-            !$dbman->table_exists(new \xmldb_table('scorm')) ||
-                !$dbman->table_exists(new \xmldb_table('scorm_scoes_track'))
-        ) {
+        if (!$DB->get_manager()->table_exists(new \xmldb_table('scorm'))) {
             return;
         }
 
-        $DB->delete_records_select(
-            'scorm_scoes_track',
-            'scormid IN (SELECT id FROM {scorm} WHERE course = :courseid) AND userid = :userid',
-            ['courseid' => $this->course->id, 'userid' => $userid]
-        );
+        require_once($CFG->dirroot . '/mod/scorm/locallib.php');
+        $scorms = $DB->get_records('scorm', ['course' => $this->course->id]);
+        foreach ($scorms as $scorm) {
+            foreach (scorm_get_all_attempts($scorm->id, $userid) as $attempt) {
+                scorm_delete_attempt($userid, $scorm, $attempt);
+            }
+        }
     }
 
     /**
