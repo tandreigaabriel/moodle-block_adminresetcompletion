@@ -22,17 +22,17 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-$string['pluginname'] = 'Admin completion reset';
+$string['adminintro'] = 'Select a student to reset their completion and supported activity data.';
 $string['adminresetcompletion:addinstance'] = 'Add an admin completion reset block';
 $string['adminresetcompletion:myaddinstance'] = 'Add an admin completion reset block to Dashboard';
 $string['adminresetcompletion:reset'] = 'Reset another user\'s course completion';
-$string['resetconfirm'] = 'Reset course completion';
-$string['adminintro'] = 'Select a student to reset their completion and supported activity data.';
 $string['completiondisabled'] = 'Completion tracking is not enabled for this course.';
 $string['eventcompletionreset'] = 'Student completion reset';
 $string['nocompletedstudents'] = 'There are no completion-tracked students available to reset.';
-$string['resetcompletionaction'] = 'Reset completion';
+$string['pluginname'] = 'Admin completion reset';
 $string['privacy:metadata'] = 'The Admin completion reset plugin does not store any personal data.';
+$string['resetcompletionaction'] = 'Reset completion';
+$string['resetconfirm'] = 'Reset course completion';
 $string['resetdescriptionuser'] = 'Reset completion and activity data for {$a}? This cannot be undone.';
 $string['resetsuccess'] = 'Completion data for {$a} was reset successfully.';
 $string['selectstudent'] = 'Select a student';
