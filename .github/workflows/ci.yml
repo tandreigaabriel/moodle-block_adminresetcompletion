@@ -103,4 +103,5 @@ jobs:
         run: moodle-plugin-ci phpunit ./plugin --fail-on-warning
 
       - name: Behat tests
-        run: moodle-plugin-ci behat ./plugin --tags '~@javascript'
+        # Non-JavaScript scenarios only (no Selenium); the @javascript reset scenario runs locally with Chrome.
+        run: moodle-plugin-ci behat --tags="@block_adminresetcompletion&&~@javascript"
