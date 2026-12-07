@@ -101,3 +101,6 @@ jobs:
 
       - name: PHPUnit tests
         run: moodle-plugin-ci phpunit ./plugin --fail-on-warning
+
+      - name: Behat tests
+        run: moodle-plugin-ci behat ./plugin --tags '~@javascript'

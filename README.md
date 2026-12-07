@@ -30,3 +30,11 @@ It may be assigned explicitly to a trusted custom role if required.
 1. Copy the plugin into `blocks/adminresetcompletion`.
 2. Log into your Moodle administrator account, go to Site administration -> Notifications,
    and follow the instructions to install or upgrade the plugin.
+
+## Testing
+
+In a configured Moodle development installation, initialise PHPUnit and Behat using their respective `admin/tool/phpunit/cli/init.php` and `admin/tool/behat/cli/init.php` scripts. Run `vendor/bin/phpunit --testsuite block_adminresetcompletion_testsuite` and run `vendor/bin/behat --config <behat.yml> --tags '@block_adminresetcompletion&&~@javascript'`.
+
+## Privacy
+
+The plugin has no personal data storage of its own and uses a null privacy provider. Reset operations remove existing Moodle completion and supported activity data. The reset event is recorded by Moodle's configured log stores and contains user identifiers, not names or email addresses in its extra data.

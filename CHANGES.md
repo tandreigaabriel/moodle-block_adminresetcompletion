@@ -1,5 +1,10 @@
 # Change log
 
+## 1.0.7 (2026-12-07)
+
+- Added Behat scenarios (admin reset flow, teacher without capability, course without completion) and a privacy provider test.
+- CI now runs the non-JavaScript Behat scenarios after PHPUnit.
+
 ## 1.0.6 (2026-12-02)
 
 - Fix missing user name fields with developer debugging enabled (MMR-708, issue #3).
