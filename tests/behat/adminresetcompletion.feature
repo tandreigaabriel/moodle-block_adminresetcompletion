@@ -19,6 +19,7 @@ Feature: Reset a student's completion
       | name | Page 1 |
       | completion | 1 |
 
+  @javascript
   Scenario: Administrator resets completed data
     Given reset completion fixture exists for "student1" in "C1"
     And I am on the "C1" "course" page logged in as "admin"
@@ -40,8 +41,7 @@ Feature: Reset a student's completion
     And I add the "Admin completion reset" block
     And I am on the "C1" "course" page logged in as "teacher1"
     Then I should not see "Select a student"
-    When I visit the reset page for "C1"
-    Then I should see "Sorry, but you do not currently have permissions to do that"
+    Then visiting the reset page for "C1" reports error "Sorry, but you do not currently have permissions to do that"
 
   Scenario: Completion disabled
     Given I am on the "C2" "course" page logged in as "admin"

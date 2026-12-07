@@ -48,15 +48,21 @@ class behat_block_adminresetcompletion extends behat_base {
     }
 
     /**
-     * Visit the reset page for a course.
+     * Visit the reset page for a course, expect a Moodle error page and leave it in the same step.
      *
-     * @When /^I visit the reset page for "([^"]*)"$/
+     * @Then /^visiting the reset page for "([^"]*)" reports error "([^"]*)"$/
      * @param string $shortname Course short name.
+     * @param string $message Expected error message.
      */
-    public function visit_reset(string $shortname): void {
+    public function visiting_reset_reports_error(string $shortname, string $message): void {
         global $DB, $CFG;
         $id = $DB->get_field('course', 'id', ['shortname' => $shortname], MUST_EXIST);
         $this->getSession()->visit($CFG->wwwroot . '/blocks/adminresetcompletion/reset.php?course=' . $id);
+        $page = $this->getSession()->getPage();
+        if (!$page->find('css', '[data-rel="fatalerror"]') || strpos($page->getText(), $message) === false) {
+            throw new ExpectationException('Expected Moodle error was not displayed: ' . $message, $this->getSession());
+        }
+        $this->getSession()->visit($CFG->wwwroot . '/');
     }
 
     /**
