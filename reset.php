@@ -82,7 +82,7 @@ $confirmurl = new moodle_url($baseurl, ['user' => $userid, 'confirm' => 1]);
 echo $OUTPUT->header();
 echo $OUTPUT->confirm(
     get_string('resetdescriptionuser', 'block_adminresetcompletion', fullname($user)),
-    new single_button($confirmurl, get_string('resetcompletionaction', 'block_adminresetcompletion'), 'post'),
-    new single_button($baseurl, get_string('cancel'), 'get')
+    new \core\output\single_button($confirmurl, get_string('resetcompletionaction', 'block_adminresetcompletion'), 'post'),
+    new \core\output\single_button($baseurl, get_string('cancel'), 'get')
 );
 echo $OUTPUT->footer();

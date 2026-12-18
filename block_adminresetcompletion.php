@@ -63,7 +63,7 @@ class block_adminresetcompletion extends block_base {
 
         $url = new moodle_url('/blocks/adminresetcompletion/reset.php', ['course' => $course->id]);
         $this->content->text = get_string('adminintro', 'block_adminresetcompletion');
-        $this->content->footer = html_writer::link($url, get_string('selectstudent', 'block_adminresetcompletion'));
+        $this->content->footer = \core\output\html_writer::link($url, get_string('selectstudent', 'block_adminresetcompletion'));
 
         return $this->content;
     }
