@@ -10,7 +10,7 @@ may be complete, incomplete, suspended or outside their enrolment dates. Student
 cannot reset their own completion.
 
 #### Requirements
-Moodle 4.5 or later.
+Moodle 4.5–5.3; PHP 8.2 or later (PHP 8.3 or later for Moodle 5.2 and 5.3).
 
 Supported database targets:
 

@@ -1,5 +1,11 @@
 # Change log
 
+## 1.0.8 (2026-12-18)
+
+- Declare support for Moodle 5.2 and 5.3 alongside Moodle 4.5.
+- Use namespaced Moodle output classes compatible with 4.5–5.3.
+- Run CI on Moodle 4.5, 5.2 and 5.3 with compatible database versions and paths for the Moodle 5.x public directory.
+
 ## 1.0.7 (2026-12-07)
 
 - Added Behat scenarios (admin reset flow, teacher without capability, course without completion) and a privacy provider test.
